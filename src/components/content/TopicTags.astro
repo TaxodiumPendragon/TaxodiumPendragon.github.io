@@ -1,0 +1,6 @@
+---
+import { topicHref } from '../../lib/metadata.mjs';
+interface Props { tags: string[]; limit?: number }
+const { tags, limit = 5 } = Astro.props;
+---
+{tags.length > 0 && <ul class="topic-tags" aria-label="主题标签">{tags.slice(0, limit).map((tag) => <li><a href={topicHref(tag)}>{tag}</a></li>)}</ul>}

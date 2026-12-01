@@ -10,7 +10,7 @@ const files = fs.readdirSync(dist, { recursive: true }).filter((f) => f.endsWith
 const notes = fs.readdirSync(docs, { recursive: true }).filter((f) => /\.mdx?$/.test(f));
 let published = 0;
 for (const file of notes) {
-  const data = parse(read(path.join(docs, file)).match(/^---\n([\s\S]*?)\n---/)[1]);
+  const data = parse(read(path.join(docs, file)).match(/^---\r?\n([\s\S]*?)\r?\n---/)[1]);
   const slug = file.replaceAll('\\', '/').replace(/\.mdx?$/, '').replace(/(^|\/)index$/, '');
   const output = path.join(dist, slug === '404' ? '404.html' : `${slug}/index.html`);
   if (data.draft) {
@@ -41,4 +41,15 @@ assert(fs.existsSync(path.join(dist, 'avatar-transparent.png')), 'Missing transp
 assert(fs.existsSync(path.join(dist, 'interests/index.html')), 'Missing standalone interests page');
 assert(fs.existsSync(path.join(dist, 'pagefind/pagefind.js')), 'Missing search index');
 assert(fs.existsSync(path.join(dist, 'feed.xml')), 'Missing existing feed URL');
+const home = read(path.join(dist, 'index.html'));
+assert(home.includes('explore-grid') && home.includes('home-author'), 'Home portal or author profile is missing');
+assert(!home.includes('ABOUT THE AUTHOR'), 'Removed author eyebrow returned');
+assert.equal((home.match(/<h1\b/g) || []).length, 1, 'Home must have one semantic page title');
+assert.equal((home.match(/property="og:type"/g) || []).length, 1, 'Duplicate Open Graph type');
+assert(fs.existsSync(path.join(dist, 'social-card.png')), 'Missing raster sharing preview');
+assert(fs.existsSync(path.join(dist, 'topics/index.html')), 'Missing automatic topic index');
+assert(fs.existsSync(path.join(dist, 'topics/kernel-optimization/index.html')), 'Missing paper topic page');
+assert(!read(path.join(dist, 'topics/index.html')).includes('data-pagefind-body'), 'Topic lists should not duplicate article search results');
+assert(read(path.join(dist, 'papers/htam/index.html')).includes('related-notes'), 'Missing related content');
+assert(read(path.join(dist, 'feed.xml')).includes('/projects/digital-garden/'), 'RSS must include projects');
 console.log(`Verified ${files.length} HTML pages: ${published} notes, draft exclusion, local links, images, navigation, math, avatar and search index.`);

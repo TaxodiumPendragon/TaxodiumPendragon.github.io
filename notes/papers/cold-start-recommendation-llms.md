@@ -1,4 +1,9 @@
 ---
+type: paper
+status: noted
+question: 缺少历史交互时，推荐系统从哪里获得可迁移的知识？
+method: 按内容特征、图关系、领域信息与 LLM 世界知识梳理方法谱系。
+takeaway: 先明确可用的知识与评估边界，再选择模型；相似经验需要目标任务验证。
 title: "推荐系统中的冷启动：Cold-Start Recommendation towards the Era of Large Language Models (LLMs)"
 description: 综述从内容特征、图关系、领域迁移到 LLM 世界知识的冷启动推荐方法，并整理其问题定义、方法谱系、评估差异与对算子优化的启发。
 venue: arXiv preprint / JACM publication record

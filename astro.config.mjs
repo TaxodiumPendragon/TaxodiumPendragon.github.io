@@ -11,13 +11,13 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'TaxodiumPendragon',
-      description: '课程笔记与论文阅读：在学习与研究中，留下理解的轨迹。',
+      description: 'TaxodiumPendragon 的个人知识与研究空间：课程、论文、项目与独立思考。',
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       defaultLocale: 'root',
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/TaxodiumPendragon' }],
-      customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
-      components: { PageTitle: './src/components/PageTitle.astro' },
+      customCss: ['katex/dist/katex.min.css', './src/styles/tokens.css', './src/styles/custom.css', './src/styles/garden.css'],
+      components: { PageTitle: './src/components/PageTitle.astro', Header: './src/components/navigation/GardenHeader.astro', Footer: './src/components/GardenFooter.astro', Head: './src/components/GardenHead.astro' },
       sidebar: [
         { label: '首页', link: '/' },
         { label: '课程笔记', collapsed: true, items: [

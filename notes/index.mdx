@@ -1,50 +1,12 @@
 ---
 title: 学习、思考，留下轨迹。
-description: TaxodiumPendragon 的个人学习笔记站，记录课程学习、论文阅读与研究中的思考。
+description: 个人知识与研究空间，记录课程、论文、项目与独立思考。
 template: splash
+pagefind: false
 prev: false
 next: false
-hero:
-  tagline: 这里是 TaxodiumPendragon 的数字笔记本。从编译原理到并行计算，把零散的知识整理成可以重访的理解。
-  actions:
-    - text: 浏览课程笔记
-      link: /courses/
-      icon: right-arrow
-    - text: 阅读论文
-      link: /papers/
-      variant: minimal
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
-import NoteList from '../../components/NoteList.astro';
+import HomeGarden from '../../components/homepage/HomeGarden.astro';
 
-<section className="home-author" aria-labelledby="home-author-title">
-  <img src="/avatar-transparent.png" alt="TaxodiumPendragon 的头像" width="176" height="176" />
-  <div>
-    <h2 id="home-author-title">TaxodiumPendragon</h2>
-    <p>你好，我在这里记录课程学习与论文阅读，关注计算机体系结构、数据流加速器及相关方向。笔记会随着阅读和实践持续补充，也希望这些整理能给路过这里的你一点帮助。<a className="author-link" href="https://github.com/TaxodiumPendragon" target="_blank" rel="noopener noreferrer">在 GitHub 找到我 ↗</a></p>
-  </div>
-</section>
-
-## 近期整理
-
-<CardGrid>
-  <LinkCard title="操作系统（实验班）" description="2026 秋 · Lect 1–12、实验课件与课程主线串讲。" href="/courses/operating-systems-honors/00-review-outline/" />
-  <LinkCard title="集合论与图论" description="2026 秋 · 两阶段评分、证明方法与知识索引。" href="/courses/set-and-graph-theory/00-review-outline/" />
-  <LinkCard title="计算机组织与体系结构实习" description="2026 秋 · 课程入口与待补资料清单。" href="/courses/computer-architecture-lab/00-review-outline/" />
-  <LinkCard title="并行与分布式计算" description="GPU、CUDA、算子优化和分布式训练。" href="/courses/parallel-distributed-computing/" />
-</CardGrid>
-
-<p className="section-more"><a href="/courses/">查看全部课程 <span aria-hidden="true">→</span></a></p>
-
-## 课程之外
-
-<CardGrid>
-  <LinkCard title="杂谈" description="不属于课程与论文的零散想法。" href="/essays/" />
-  <LinkCard title="项目" description="做过的工具、网站和实验记录。" href="/projects/" />
-  <LinkCard title="兴趣爱好 ↗" description="前往独立设计的兴趣页面。" href="/interests/" />
-</CardGrid>
-
-## 最近的论文阅读
-
-<NoteList papers limit={3} />
+<HomeGarden />

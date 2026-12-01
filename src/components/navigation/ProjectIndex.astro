@@ -1,0 +1,7 @@
+---
+import { getContentIndex } from '../../lib/content';
+import { statuses } from '../../lib/metadata.mjs';
+const projects = (await getContentIndex()).filter((item) => item.type === 'project');
+---
+<p>把想法放进实际的工具与系统里，记录问题、选择，以及经过验证的结果。</p>
+<div class="project-grid">{projects.map((item) => <article class="project-card"><div class="entry-meta">{item.data.status && <span>{statuses[item.data.status]}</span>}</div><h2><a href={item.href}>{item.data.title}</a></h2><p>{item.data.description}</p>{item.data.contribution && <p><strong>主要工作</strong> {item.data.contribution}</p>}{item.data.stack.length > 0 && <ul class="project-stack" aria-label="技术栈">{item.data.stack.map((tech) => <li>{tech}</li>)}</ul>}<div class="note-links"><a href={item.href}>设计与实现 →</a>{item.data.project_url && <a href={item.data.project_url}>项目仓库 ↗</a>}</div></article>)}</div>

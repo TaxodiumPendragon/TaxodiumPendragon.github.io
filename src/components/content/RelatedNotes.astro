@@ -1,0 +1,9 @@
+---
+import { getContentIndex, relatedItems } from '../../lib/content';
+interface Props { id: string }
+const { id } = Astro.props;
+const entries = await getContentIndex();
+const current = entries.find((entry) => entry.id === id);
+const related = current && current.type !== 'page' ? relatedItems(current, entries) : [];
+---
+{related.length > 0 && <aside class="related-notes" aria-labelledby="related-title" data-pagefind-ignore><h2 id="related-title">沿着这些线索继续</h2><ul>{related.map((item) => <li><a href={item.href}>{item.data.title}</a><p>{item.data.description}</p></li>)}</ul></aside>}

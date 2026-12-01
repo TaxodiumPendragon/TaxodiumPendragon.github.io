@@ -1,0 +1,14 @@
+---
+const { entry } = Astro.locals.starlightRoute;
+const title = `${entry.data.title} · TaxodiumPendragon`;
+const head = Astro.locals.starlightRoute.head.map((item) => item.tag === 'meta' && item.attrs?.property === 'og:type'
+  ? { ...item, attrs: { ...item.attrs, content: entry.data.template === 'splash' ? 'website' : 'article' } } : item);
+---
+{head.map(({ tag: Tag, attrs, content }) => <Tag {...attrs} set:html={content} />)}
+<meta property="og:image" content={new URL('/social-card.png', Astro.site).href} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="TaxodiumPendragon 的个人知识与研究空间" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={entry.data.description || '课程、研究、项目与独立思考。'} />
+<link rel="alternate" type="application/rss+xml" title="TaxodiumPendragon 更新订阅" href="/feed.xml" />

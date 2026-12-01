@@ -1,0 +1,15 @@
+---
+import { courses } from '../../data/garden';
+import { getContentIndex } from '../../lib/content';
+import NoteList from '../NoteList.astro';
+interface Props { course: string }
+const { course: id } = Astro.props;
+const course = courses.find((item) => item.id === id)!;
+const notes = (await getContentIndex()).filter((item) => item.data.course === id);
+const categories = [...new Set(notes.map((item) => item.data.category || 'notes'))];
+const names: Record<string,string> = { chapters: '章节笔记', lectures: '课堂笔记', lessons: '课程笔记', notes: '课程笔记', homework: '作业与练习', review: '复习与总结', tutorials: '小班课', 'written-answers': '书面作业答案', oj: 'OJ 题解' };
+---
+<p class="course-introduction">{course.description}</p>
+<section class="course-goal"><h2>学习目标</h2><p>{course.goal}</p><h2>知识结构</h2><ul class="knowledge-chain">{course.topics.map((topic) => <li>{topic}</li>)}</ul></section>
+<nav class="topic-directory" aria-label="课程内容分组">{categories.map((category) => <a href={`#${category}`}>{names[category] || category}</a>)}</nav>
+{categories.map((category) => <section class="course-notes-section"><h2 id={category}>{names[category] || category}</h2><NoteList course={id} category={category === 'notes' && !notes.some((note) => note.data.category === 'notes') ? undefined : category} /></section>)}

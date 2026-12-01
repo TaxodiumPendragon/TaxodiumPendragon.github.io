@@ -1,4 +1,11 @@
 ---
+type: paper
+status: noted
+featured: true
+related: [papers/hyperagents, courses/parallel-distributed-computing/chapters/03-cuda-examples]
+question: 优化经验应该保存到什么粒度，怎样决定下一步优化方向？
+method: 分层动作记忆与转移经验，将全局方向、局部策略和选择过程连接起来。
+takeaway: 记住一条策略之前，先记住它在什么状态下值得使用；性能结论仍须回到测量。
 title: "HTAM：先选优化方向，再选局部策略，记住为什么要换方向"
 description: 以 Swish 优化为例，理解 HTAM 的全局方向、局部策略、转移边记忆和前缀加权选择，并讨论它们对 AProf 技能编辑策略的启发。
 venue: arXiv preprint

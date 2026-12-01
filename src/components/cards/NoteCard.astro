@@ -1,0 +1,18 @@
+---
+import type { ContentItem } from '../../lib/content';
+import TopicTags from '../content/TopicTags.astro';
+import { statuses } from '../../lib/metadata.mjs';
+interface Props { item: ContentItem; compact?: boolean }
+const { item, compact = false } = Astro.props;
+const labels: Record<string, string> = { paper: '论文阅读', project: '项目实践', 'course-note': '课程笔记', essay: '杂谈' };
+---
+<article class:list={['note-card', 'not-content', { compact }]}>
+  <div class="entry-meta"><span>{item.courseName || labels[item.type]}</span>{item.data.venue && <span>{item.data.venue}{item.data.year && ` · ${item.data.year}`}</span>}{item.data.status && <span class="reading-status">{statuses[item.data.status]}</span>}</div>
+  <h3><a href={item.href}>{item.data.title}</a></h3>
+  {item.data.description && <p>{item.data.description}</p>}
+  {!compact && item.data.authors && <p class="paper-authors">{item.data.authors}</p>}
+  {!compact && item.data.question && <p><strong>核心问题</strong> {item.data.question}</p>}
+  {!compact && item.data.method && <p><strong>主要方法</strong> {item.data.method}</p>}
+  {!compact && item.data.takeaway && <p class="takeaway"><strong>My Takeaway</strong> {item.data.takeaway}</p>}
+  {!compact && <TopicTags tags={item.tags} limit={4} />}
+</article>

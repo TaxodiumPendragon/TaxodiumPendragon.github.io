@@ -1,0 +1,5 @@
+---
+import { getContentIndex, byRecent } from '../../lib/content';
+const essays = (await getContentIndex()).filter((item) => item.type === 'essay').sort(byRecent);
+---
+<div class="essay-index"><p>学习过程中的方法，做项目时留下的问题，以及偶尔值得记住的想法。</p>{essays.length ? <ul class="recent-list">{essays.map((item) => <li>{item.updated && <time datetime={item.updated}>{item.updated}</time>}<div><a href={item.href}>{item.data.title}</a><p>{item.data.description}</p></div></li>)}</ul> : <div class="empty-garden"><h2>留一页空白，也很好。</h2><p>这里还没有公开的杂谈。先从<a href="/papers/">论文阅读</a>或<a href="/courses/">课程笔记</a>开始逛逛吧。</p></div>}</div>

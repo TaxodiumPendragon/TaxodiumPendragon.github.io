@@ -1,0 +1,15 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getContentIndex } from '../../lib/content';
+import NoteCard from '../../components/cards/NoteCard.astro';
+export async function getStaticPaths() {
+  const entries = (await getContentIndex()).filter((item) => item.type !== 'page');
+  const tags = [...new Set(entries.flatMap((item) => item.tags))];
+  return tags.map((tag) => ({ params: { tag }, props: { tag, entries: entries.filter((item) => item.tags.includes(tag)) } }));
+}
+const { tag, entries } = Astro.props;
+---
+<StarlightPage frontmatter={{ title: `${tag} · 主题`, description: `与 ${tag} 相关的课程笔记、论文阅读和项目。`, template: 'splash', pagefind: false, prev: false, next: false }}>
+  <div class="portal-heading"><a href="/topics/">← 全部主题</a><h1 id="_top">{tag}</h1><p>{entries.length} 篇内容，沿着同一条线索相遇。</p></div>
+  <div class="research-list">{entries.map((item) => <NoteCard {item} compact />)}</div>
+</StarlightPage>

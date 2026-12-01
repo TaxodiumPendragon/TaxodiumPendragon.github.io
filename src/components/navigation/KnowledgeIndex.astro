@@ -1,0 +1,14 @@
+---
+import { courses, courseGroups } from '../../data/garden';
+import { getContentIndex } from '../../lib/content';
+const entries = await getContentIndex();
+---
+<div class="portal-heading"><h1 id="_top">知识，慢慢连成体系。</h1><p>课堂上的线索、作业中的推导，以及重新建立理解的过程。选择一个方向，再沿着课程往下读。</p></div>
+<nav class="topic-directory" aria-label="课程主题">{courseGroups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}<a href="/topics/">跨课程主题 ↗</a></nav>
+{courseGroups.map((group) => <section class="knowledge-group garden-section" id={group.id}>
+  <div class="group-heading"><h2>{group.title}</h2><p>{group.description}</p></div>
+  <div class="course-grid">{courses.filter((course) => course.group === group.id).map((course) => {
+    const count = entries.filter((entry) => entry.data.course === course.id).length;
+    return <article class="course-card" id={course.id}><h3><a href={`/courses/${course.id}/`}>{course.title}</a></h3><p>{course.description}</p><div class="course-foot"><span>{count} 篇笔记</span><a href={`/courses/${course.id}/`}>进入课程 <span aria-hidden="true">→</span></a></div></article>;
+  })}</div>
+</section>)}

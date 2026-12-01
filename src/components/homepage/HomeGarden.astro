@@ -1,0 +1,30 @@
+---
+import { getContentIndex, byRecent } from '../../lib/content';
+import NoteCard from '../cards/NoteCard.astro';
+const entries = (await getContentIndex()).filter((entry) => entry.type !== 'page');
+const featured = entries.filter((entry) => entry.data.featured).slice(0, 3);
+const recent = [...entries].filter((entry) => entry.updated).sort(byRecent).slice(0, 5);
+const paths = [
+  { title: '知识', name: 'Knowledge', href: '/courses/', text: '课程里的概念、推导与重新建立的知识结构。' },
+  { title: '研究', name: 'Research', href: '/papers/', text: '从论文中的问题出发，留下自己的理解与追问。' },
+  { title: '项目', name: 'Projects', href: '/projects/', text: '把想法变成可以运行、可以验证的东西。' },
+  { title: '杂谈', name: 'Essays', href: '/essays/', text: '没有放进课程与论文里的观察和想法。' },
+];
+---
+<div class="garden-home not-content">
+  <section class="garden-intro" aria-labelledby="_top">
+    <h1 id="_top">学习、思考，<br/><em>留下轨迹。</em></h1>
+    <p class="intro-description">这里是 TaxodiumPendragon 的个人知识与研究空间。<br class="wide-only"/>把课程里的线索、论文中的问题，和动手实践后的理解，慢慢连在一起。</p>
+    <div class="intro-links"><a class="garden-button" href="/courses/">开始阅读 <span aria-hidden="true">→</span></a><a href="/papers/">看看最近的研究</a></div>
+  </section>
+  <section class="home-author" aria-labelledby="home-author-title">
+    <img src="/avatar-transparent.png" alt="TaxodiumPendragon 的头像" width="140" height="140" fetchpriority="high"/>
+    <h2 id="home-author-title">TaxodiumPendragon</h2>
+    <p>你好，我在这里记录课程学习与论文阅读，关注计算机体系结构、数据流加速器及相关方向。笔记会随着阅读和实践持续补充，也希望这些整理能给路过这里的你一点帮助。<a class="author-link" href="https://github.com/TaxodiumPendragon">在 GitHub 找到我 ↗</a></p>
+  </section>
+  <section class="garden-section" aria-labelledby="explore-title"><h2 id="explore-title">从这里开始</h2><div class="explore-grid">{paths.map((path) => <a class="explore-path" href={path.href}><h3>{path.title}<span>{path.name}</span></h3><p>{path.text}</p><span class="path-arrow" aria-hidden="true">↗</span></a>)}</div></section>
+  <section class="current-exploring garden-section" aria-labelledby="exploring-title"><div><h2 id="exploring-title">正在探索</h2><p>沿着问题阅读，也在实践中检验理解。</p></div><ul><li><a href="/papers/#agents">Agent 的记忆、技能与自我改进</a></li><li><a href="/papers/#performance">GPU Kernel 优化与性能分析</a></li><li><a href="/papers/#architecture">计算机体系结构与数据流</a></li></ul></section>
+  <section class="garden-section" aria-labelledby="featured-title"><div class="section-heading"><h2 id="featured-title">值得先读</h2><a href="/papers/">研究索引 →</a></div><div class="featured-grid">{featured.map((item) => <NoteCard {item} compact />)}</div></section>
+  <section class="garden-section" aria-labelledby="recent-title"><div class="section-heading"><h2 id="recent-title">最近更新</h2><a href="/feed.xml">RSS 订阅 ↗</a></div><ul class="recent-list">{recent.map((item) => <li><time datetime={item.updated}>{item.updated}</time><div><a href={item.href}>{item.data.title}</a><span>{item.courseName || (item.type === 'paper' ? '论文阅读' : item.type === 'project' ? '项目' : '杂谈')}</span></div></li>)}</ul><p class="quiet-note">日期取自笔记中的更新日期或 Git 提交记录，论文发表年份另列。</p></section>
+  <aside class="life-link"><p>课程与研究之外，还有一些好奇心。</p><a href="/interests/">去生活里看看 <span aria-hidden="true">↗</span></a></aside>
+</div>

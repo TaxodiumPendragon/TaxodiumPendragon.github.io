@@ -1,0 +1,8 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import RelatedNotes from './content/RelatedNotes.astro';
+const { entry } = Astro.locals.starlightRoute;
+---
+<RelatedNotes id={entry.id} />
+<Default />
+<div class="garden-footer" data-pagefind-ignore><span>TaxodiumPendragon · 持续生长的数字笔记本</span><nav aria-label="页脚链接"><a href="/topics/">主题</a><a href="/feed.xml">RSS</a><a href="https://github.com/TaxodiumPendragon/TaxodiumPendragon.github.io">GitHub ↗</a></nav></div>

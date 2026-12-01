@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T11:51:30.184542+00:00",
+  "title": "Design System: Quiet Academic Digital Garden",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "mobile-navigation",
+        "value": "0 12px 24px #00000014",
+        "purpose": "Only the custom mobile global navigation overlay."
+      }
+    ],
+    "motion": [
+      {
+        "name": "navigation-button-color",
+        "value": "color .18s ease, background-color .18s ease, border-color .18s ease",
+        "purpose": "Only when prefers-reduced-motion: no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "small-content-max",
+        "value": "38rem"
+      },
+      {
+        "name": "assessment-max",
+        "value": "40rem"
+      },
+      {
+        "name": "mobile-header-max",
+        "value": "49.99rem"
+      },
+      {
+        "name": "reading-drawer-min",
+        "value": "50rem"
+      },
+      {
+        "name": "global-menu-max",
+        "value": "55rem"
+      },
+      {
+        "name": "compact-header-max",
+        "value": "68rem"
+      },
+      {
+        "name": "toc-width-min",
+        "value": "72rem"
+      }
+    ],
+    "sourceFiles": [
+      "src/styles/tokens.css",
+      "src/styles/garden.css",
+      "src/styles/custom.css"
+    ],
+    "ownership": "DESIGN.md frontmatter records current primitives. Runtime tokens remain owned by tokens.css; garden.css owns shared presentation; custom.css owns course assessments. Starlight owns its unmodified built-in components.",
+    "evidence": "Code-led extraction. Independent finish reviewer reported ship for seven supplied Home, Knowledge, Research, article desktop/mobile and dark screenshots. This sidecar does not establish production verification. No design context engine was available."
+  },
+  "components": [
+    {
+      "name": "门户描边按钮",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "蓝灰描边，悬停填充；颜色由当前主题继承。",
+      "html": "<a class=\"ds-button\" href=\"#\">探索知识 →</a>",
+      "css": ".ds-button{display:inline-flex;align-items:center;gap:2rem;padding:.65rem 1.25rem;border:1px solid var(--garden-blue);border-radius:.3rem;text-decoration:none;color:var(--garden-blue);font-family:var(--garden-sans)}.ds-button:hover{background:var(--garden-blue);color:var(--garden-paper)}.ds-button:focus-visible{outline:2px solid var(--garden-copper);outline-offset:5px;}@media(prefers-reduced-motion:no-preference){.ds-button{transition:color .18s ease,background-color .18s ease,border-color .18s ease}}"
+    },
+    {
+      "name": "全站导航",
+      "kind": "nav",
+      "description": "弱化文字，当前与悬停状态使用墨色和铜色底线。",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">首页</a><a href=\"#\">知识</a><a href=\"#\">研究</a></nav>",
+      "css": ".ds-nav{display:flex;gap:1.35rem;font-family:var(--garden-sans)}.ds-nav a{color:var(--garden-muted);font-size:.9rem;text-decoration:none;padding-block:.7rem;border-bottom:1px solid transparent}.ds-nav a[aria-current],.ds-nav a:hover{color:var(--garden-ink);border-bottom-color:var(--garden-copper)}.ds-nav a:focus-visible{outline:2px solid var(--garden-copper);outline-offset:5px;}@media(prefers-reduced-motion:no-preference){.ds-nav a{transition:color .18s ease,background-color .18s ease,border-color .18s ease}}"
+    },
+    {
+      "name": "主题标签",
+      "kind": "chip",
+      "description": "可换行的文字链接，使用轻量底线。",
+      "html": "<a class=\"ds-tag\" href=\"#\">AI Systems</a>",
+      "css": ".ds-tag{display:inline-block;font-family:var(--garden-sans);font-size:.73rem;color:var(--garden-blue);border-bottom:1px solid var(--garden-line);text-decoration:none;overflow-wrap:anywhere}.ds-tag:hover{color:var(--garden-copper)}.ds-tag:focus-visible{outline:2px solid var(--garden-copper);outline-offset:5px;}"
+    },
+    {
+      "name": "课程卡片",
+      "kind": "card",
+      "refersTo": "course-card",
+      "description": "表面色、细边框和轻柔圆角，不增加投影。",
+      "html": "<article class=\"ds-course\"><h3><a href=\"#\">课程笔记</a></h3><p>课程概览与知识整理。</p><footer><span>笔记</span><a href=\"#\">进入课程 →</a></footer></article>",
+      "css": ".ds-course{background:var(--garden-surface);border:1px solid var(--garden-line);border-radius:var(--garden-radius);padding:1.4rem;font-family:var(--garden-sans)}.ds-course h3{font:600 1.1rem var(--garden-serif);margin:0}.ds-course h3 a{color:var(--garden-ink);text-decoration:none}.ds-course p{color:var(--garden-muted);font-size:.85rem;margin:.7rem 0 1.4rem}.ds-course footer{display:flex;justify-content:space-between;gap:.5rem;font-size:.75rem}.ds-course footer span{color:var(--garden-muted)}.ds-course footer a{color:var(--garden-blue);text-decoration:none}.ds-course a:hover{color:var(--garden-copper)}.ds-course a:focus-visible{outline:2px solid var(--garden-copper);outline-offset:5px;}"
+    },
+    {
+      "name": "研究方向入口",
+      "kind": "custom",
+      "description": "以顶部分隔线组织方向、说明与辅助信息。",
+      "html": "<a class=\"ds-research\" href=\"#\"><strong>AI Systems</strong><span>模型与系统的交叉探索</span><small>方向笔记</small></a>",
+      "css": ".ds-research{border-top:1px solid var(--garden-line);display:grid;gap:.25rem;padding:1.2rem 0;text-decoration:none;font-family:var(--garden-sans)}.ds-research strong{color:var(--garden-blue);font:700 1.25rem var(--garden-serif)}.ds-research span{color:var(--garden-text);font-size:.85rem}.ds-research small{color:var(--garden-muted);font-size:.75rem}.ds-research:hover{color:var(--garden-copper)}.ds-research:focus-visible{outline:2px solid var(--garden-copper);outline-offset:5px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Quiet Academic Digital Garden",
+    "overview": "采用用户建议书选定的暖纸色、蓝灰色与铜色，以纸张般的留白、衬线标题和克制的辅助信息形成层次。首页与主题入口是个人知识空间，文章页围绕长文阅读组织。\n\n沿用透明作者头像与现有身份表达。系统依托 Astro / Starlight 的主题、搜索、公式与目录能力，视觉层不替代这些阅读工具。\n",
+    "keyCharacteristics": [
+      "暖纸底色与蓝灰正文。",
+      "衬线标题、无衬线正文与轻量元信息。",
+      "细边框和色面组织内容，铜色提示重点。",
+      "门户宽松、文章聚焦，浅色与深色共享语义。"
+    ],
+    "rules": [
+      {
+        "name": "The Semantic Theme Rule",
+        "body": "组件使用 `--garden-*` 语义变量，并通过现有 `--sl-*` 映射融入 Starlight；不要在组件中固定浅色值。",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "**Do** 复用语义变量与现有主题映射，让新增组件同时适配浅色和深色。",
+      "**Do** 以阅读宽度、留白和细分隔线组织长文与门户层级。",
+      "**Do** 保留透明头像、可见键盘焦点及减少动态效果偏好。"
+    ],
+    "donts": [
+      "**Don't** 为新增组件叠加一套近似颜色、字体或间距系统。",
+      "**Don't** 把手机菜单的浮层投影扩散到所有卡片。",
+      "**Don't** 将此文档当作生产部署或全站视觉验收证明；它记录当前实现的设计规则。"
+    ]
+  }
+}

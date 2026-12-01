@@ -1,28 +1,26 @@
 ---
 import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { courses } from '../data/garden';
+import { getContentIndex } from '../lib/content';
+import TopicTags from './content/TopicTags.astro';
+import { statuses } from '../lib/metadata.mjs';
 const { entry } = Astro.locals.starlightRoute;
-const { course, venue, year, authors, tags, links, description } = entry.data;
-const names: Record<string, string> = {
-  'operating-systems-honors': '操作系统（实验班）',
-  'set-and-graph-theory': '集合论与图论',
-  'computer-architecture-lab': '计算机组织与体系结构实习',
-  compilers: '编译原理', 'software-engineering': '软件工程',
-  'data-structures-and-algorithms': '数据结构与算法',
-  'computer-networks': '计算机网络', 'discrete-mathematics': '离散数学',
-  'computer-organization': '计算机组成原理',
-  'introduction-to-computer-systems': '计算机系统导论',
-  'information-security': '信息安全', 'music-and-mathematics': '音乐与数学',
-  'british-american-drama': '英美戏剧',
-  'natural-language-processing': '自然语言处理',
-  'parallel-distributed-computing': '并行与分布式计算',
-};
+const { course, venue, year, authors, links, description, status, takeaway } = entry.data;
+const current = (await getContentIndex()).find((item) => item.id === entry.id);
+const courseInfo = courses.find((item) => item.id === course);
+const section = entry.id.startsWith('papers/') ? { title: '研究', href: '/papers/' } : entry.id.startsWith('courses/') ? { title: '知识', href: '/courses/' } : entry.id.startsWith('projects/') ? { title: '项目', href: '/projects/' } : entry.id.startsWith('essays/') ? { title: '杂谈', href: '/essays/' } : undefined;
 ---
+{entry.data.template !== 'splash' && <>
+{section && <nav class="note-breadcrumbs" aria-label="当前位置"><a href="/">首页</a><span aria-hidden="true">/</span><a href={section.href}>{section.title}</a>{courseInfo && <><span aria-hidden="true">/</span><a href={`/courses/${course}/`}>{courseInfo.title}</a></>}</nav>}
 <Default><slot /></Default>
-{(course || venue) && <div class="note-meta">
-  {course && <a href={`/courses/#${course}`}>{names[course] || course}</a>}
+{current && current.type !== 'page' && <div class="note-meta">
   {venue && <span>{venue}{year ? ` · ${year}` : ''}</span>}
-  {tags.map((tag) => <span class="topic-tag">{tag}</span>)}
+  {status && <span>{statuses[status]}</span>}
+  {current.updated && <span>更新于 <time datetime={current.updated}>{current.updated}</time></span>}
 </div>}
 {authors && <p class="note-authors">{authors}</p>}
 {(course || venue) && description && <p class="note-description">{description}</p>}
+{current && current.type !== 'page' && <TopicTags tags={current.tags} />}
 {links.length > 0 && <div class="note-links">{links.map((link) => <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}</div>}
+{takeaway && <p class="takeaway"><strong>My Takeaway</strong> {takeaway}</p>}
+</>}

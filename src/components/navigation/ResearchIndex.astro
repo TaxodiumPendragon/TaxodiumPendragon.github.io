@@ -1,0 +1,12 @@
+---
+import { getContentIndex } from '../../lib/content';
+import { researchAreas } from '../../data/garden';
+import NoteCard from '../cards/NoteCard.astro';
+const papers = (await getContentIndex()).filter((entry) => entry.type === 'paper').sort((a, b) => (b.data.year || 0) - (a.data.year || 0) || a.id.localeCompare(b.id));
+---
+<div class="portal-heading"><h1 id="_top">在论文之间，寻找自己的问题。</h1><p>不只记下方法和结果，也记下它的前提、局限，以及值得带到下一次研究中的想法。</p></div>
+<nav class="research-map" aria-label="研究方向">{researchAreas.map((area) => <a href={`#${area.id}`}><strong>{area.title}</strong><span>{area.subtitle}</span><small>{papers.filter((paper) => paper.areas.includes(area.id)).length} 篇相关阅读</small></a>)}<a href="#other"><strong>其他研究线索</strong><span>推荐系统与跨领域阅读</span></a></nav>
+<p class="quiet-note">按研究主题归类，同一篇论文可以出现在多个方向。阅读状态只展示已明确标记的内容。</p>
+{researchAreas.map((area) => <section class="garden-section research-section" id={area.id}><div class="group-heading"><h2>{area.title}</h2><p>{area.description}</p></div><div class="research-list">{papers.filter((paper) => paper.areas.includes(area.id)).map((item) => <NoteCard {item} />)}</div></section>)}
+<section class="garden-section" id="other"><h2>其他研究线索</h2>{papers.filter((paper) => !paper.areas.length).map((item) => <NoteCard {item} />)}</section>
+<p class="quiet-note">想从另一条线索进入？<a href="/topics/">浏览全部主题标签 →</a></p>

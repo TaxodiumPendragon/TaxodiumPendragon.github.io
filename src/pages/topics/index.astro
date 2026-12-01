@@ -1,0 +1,12 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getContentIndex } from '../../lib/content';
+import { topicHref } from '../../lib/metadata.mjs';
+const counts = new Map<string, number>();
+for (const item of await getContentIndex()) if (item.type !== 'page') for (const tag of item.tags) counts.set(tag, (counts.get(tag) || 0) + 1);
+const tags = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+<StarlightPage frontmatter={{ title: '主题索引', description: '跨课程、论文与项目的主题关联。', template: 'splash', pagefind: false, prev: false, next: false }}>
+  <div class="portal-heading"><h1 id="_top">沿着主题，发现联系。</h1><p>同一个问题，可能在课程、论文和项目中反复出现。这里的主题由笔记标签和课程知识结构自动生成。</p></div>
+  <div class="all-topics">{tags.map(([tag, count]) => <a href={topicHref(tag)}>{tag}<small>{count}</small></a>)}</div>
+</StarlightPage>

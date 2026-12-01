@@ -1,0 +1,37 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import { navigation } from '../../data/garden';
+const path = Astro.url.pathname;
+const active = (href: string) => href === '/' ? path === '/' : path.startsWith(href);
+const { hasSidebar } = Astro.locals.starlightRoute;
+---
+<div class:list={['garden-header', { 'with-reading-menu': hasSidebar }]}>
+  <a class="garden-brand" href="/" aria-label="TaxodiumPendragon 首页">Taxodium<span>Pendragon</span><span class="brand-dot" aria-hidden="true">.</span></a>
+  <nav class="garden-nav" aria-label="全站导航">
+    {navigation.map(({ title, href }) => <a href={href} aria-current={active(href) ? 'page' : undefined}>{title}</a>)}
+  </nav>
+  <div class="garden-tools">
+    {hasSidebar && <button class="reading-menu" aria-controls="starlight__sidebar" aria-expanded="false">笔记目录</button>}
+    <Search />
+    <ThemeSelect />
+    <details class="garden-mobile-nav">
+      <summary aria-label="全站导航">导航</summary>
+      <nav aria-label="手机全站导航">{navigation.map(({ title, english, href }) => <a href={href} aria-current={active(href) ? 'page' : undefined}>{title}<span>{english}</span></a>)}</nav>
+    </details>
+  </div>
+</div>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.reading-menu');
+  const close = () => { document.documentElement.removeAttribute('data-navigation-open'); button?.setAttribute('aria-expanded', 'false'); };
+  button?.addEventListener('click', () => {
+    const open = document.documentElement.toggleAttribute('data-navigation-open');
+    button.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape') { close(); document.querySelector<HTMLDetailsElement>('.garden-mobile-nav')?.removeAttribute('open'); } });
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    if (!event.target.closest('.sidebar-pane, .reading-menu')) close();
+    if (!event.target.closest('.garden-mobile-nav')) document.querySelector<HTMLDetailsElement>('.garden-mobile-nav')?.removeAttribute('open');
+  });
+</script>

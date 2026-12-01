@@ -1,4 +1,11 @@
 ---
+type: paper
+status: noted
+featured: true
+related: [papers/htam]
+question: 能否让 Agent 同时改进任务程序与产生改动的方法？
+method: 将任务 Agent 和改进器纳入可修改的程序，以任务反馈评估修改。
+takeaway: 一次回答变好与改进机制变好是两回事，需要分别设计证据。
 title: "读 Hyperagents：AI 怎样学会改进自己？"
 description: 从反馈、记忆和技能库讲起，理解 Hyperagents 为什么要修改改进器，以及怎样用实验判断这种修改有没有用。
 venue: arXiv preprint
